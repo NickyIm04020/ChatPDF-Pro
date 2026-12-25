@@ -1,12 +1,7 @@
-import sys
-print(f"Python Executable: {sys.executable}")
+"""Check installed runtime dependencies without contacting external services."""
 
-try:
-    import langchain
-    print(f"✅ LangChain found: {langchain.__version__}")
-    
-    from langchain.chains import ConversationalRetrievalChain
-    print("✅ ConversationalRetrievalChain found! You are ready.")
-    
-except ImportError as e:
-    print(f"❌ ERROR: {e}")
+from importlib.metadata import version
+
+if __name__ == "__main__":
+    for package in ["fastapi", "langchain-openai", "langchain-text-splitters", "pinecone", "pypdf"]:
+        print(f"{package}=={version(package)}")
